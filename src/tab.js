@@ -13,8 +13,8 @@ const tabs = []
     }
  } 
 
-const importantTab = new Tab("important","Important","All tasks marked as important are stored here.",`${icons.important}`,"crimson")
-const defaultTab = new Tab("inbox","Inbox","Tasks that are not assigned to any project are displayed here.", `${icons.inbox}`,"blue")
+const importantTab = new Tab("important","Important","All tasks marked as important are stored here",`${icons.important}`,"crimson")
+const defaultTab = new Tab("inbox","Inbox","Tasks that haven't been sorted into a project yet", `${icons.inbox}`,"blue")
 const projectsTab = new Tab("projects","","")
 tabs.push(importantTab, defaultTab, projectsTab)
 
