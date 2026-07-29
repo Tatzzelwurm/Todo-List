@@ -1,0 +1,422 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+body {
+    display: grid;
+    grid-template-columns: 250px 5fr;
+    grid-template-rows: 50px 1fr;
+    min-height: 100vh;
+    visibility: visible;
+}
+body.no-clicks * {
+    pointer-events: none;
+}
+body.no-clicks .task-details,
+body.no-clicks .task-details * {
+    pointer-events: auto;
+}
+
+li {
+    list-style-type: none;
+}
+svg {
+    fill: rgba(0, 0, 0, 0.4);
+}
+input[type="text"], input[type="date"], textarea, select {
+    outline: none;
+    border: 2px solid gainsboro;
+    border-radius: 5px;
+    padding-left: 5px;
+    resize: none;
+}
+select {
+    background-color: white;
+   
+}
+
+input[type="text"], input[type="date"], select {
+    height: 35px;
+}
+input[type="text"]::placeholder {
+    color: gainsboro;
+}
+input[type="text"]:focus::placeholder {
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+textarea {
+    height: 100px;
+}
+header {
+    grid-column: 1 / 4;
+    display: flex;
+    align-items: center;
+   
+}
+footer {
+    grid-column: 1 / 4;
+}
+nav {
+grid-row: 2 / 4;
+display: flex;
+flex-direction: column;
+gap: 10px;
+font-size: 1.3rem;
+position: relative;
+}
+main {
+    grid-column: 2 / 3;
+    display: grid;
+    grid-template-rows: 70px 4fr 70px;
+    min-width: 600px;
+    position: relative;
+}
+
+
+aside {
+grid-column: 3 / 4;
+position: relative;
+padding: 30px;
+   display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+}
+
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    padding-left: 20px;
+    padding-right: 20px;
+    align-items: center;
+}
+.view-header {
+    display: flex;
+    gap: 10px;
+}
+.task-container {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-items: center;
+}
+.task-item {
+    height: 50px;
+    background-color: rgba(255, 255, 255, 0.9);
+    width: 90%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 5px;
+    padding-left: 15px;
+    padding-right: 5px;
+  
+}
+.task-item:hover {
+    background-color: white;
+}
+
+.task-item svg {
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+}
+.task-item svg:hover {
+    fill: crimson;
+}
+
+.left-panel {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.task-info {
+    display: flex;
+    flex-direction: column;
+    
+}
+
+.completed-checkbox {
+    appearance: none;
+    position: relative;
+    border: 2px solid rgba(0, 0, 0, 0.4);;
+    border-radius: 20px;
+    height: 30px;
+    width: 30px;
+}
+.completed-checkbox:checked {
+    background-color: var(--checkbox-color, green);
+
+}
+.completed-checkbox:checked::before {
+  content: "";
+  position: absolute;
+  height: 27px;
+  width: 27px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="fill: white;"><path d="M9,20.42L2.79,14.21L5.62,11.38L9,14.77L18.88,4.88L21.71,7.71L9,20.42Z" /></svg>');
+}
+
+
+.view-description {
+    align-self: center;
+    justify-self: center;
+    width: 200px;
+    height: 100px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 15px;
+    font-size: 1.2rem;
+    text-align: center;
+    display: grid;
+    place-items: center;
+}
+.desc-inbox {
+    background-color: rgb(206, 206, 255);
+    color: blue;
+ 
+   
+}
+.desc-important {
+    background-color:rgb(255, 201, 212);
+    color: crimson;
+
+}
+.tab-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+
+.tab, .add-proj-btn, .project-item {
+    display: flex;
+    gap: 10px;
+    height: 50px;
+    line-height: 50px;
+    cursor: pointer;
+    padding-left: 30px;
+    padding-right: 30px;
+    
+}
+.project-item {
+display: flex;
+justify-content: space-between;
+padding-right: 30px;
+padding-left: 50px;
+position: relative;
+}
+
+.tab:hover, .project-item:hover {
+    background-color: whitesmoke;
+}
+.active-tab {
+    background-color: whitesmoke;
+    border-bottom: 2px solid salmon;
+}
+
+svg, img {
+    width: 30px;
+    height: 30px;
+    align-self: center;
+}
+main svg {
+    width: 40px;
+    height: 40px; 
+}
+
+
+.add-proj-btn {
+    border: none;
+    background-color: transparent;
+    font-size: inherit;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+}
+.add-proj-btn:hover {
+    background-color: rgb(245, 245, 245);
+}
+.dialog {
+    padding: 30px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    border-radius: 15px;
+    border: 2px solid rgba(250, 128, 114, 0.5);
+    transform: translate(-50%, -50%);
+}
+.dialog::backdrop {
+background-color: rgba(0, 0, 0, 0.3);
+}
+.close-proj-dialog-btn, .close-task-dialog-btn {
+position: absolute;
+top: 5px;
+right: 5px;
+cursor: pointer;
+fill: salmon;
+}
+
+.close-task-detalis-btn {
+position: absolute;
+top: 5px;
+right: 15px;
+cursor: pointer;
+background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="fill: salmon"><path d="M20 6.91L17.09 4L12 9.09L6.91 4L4 6.91L9.09 12L4 17.09L6.91 20L12 14.91L17.09 20L20 17.09L14.91 12L20 6.91Z" /></svg>');
+ width: 30px;
+ height: 30px; 
+}
+
+input[type="radio"] {
+  appearance: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 2px solid gainsboro;
+  cursor: pointer;
+  margin-right: 5px;
+}
+input[type="radio"]:checked {
+    border: 4px solid salmon;
+}
+input[type="text"]:focus, textarea:focus, input[type="date"]:focus, select:focus {
+    border: 2px solid salmon;
+}
+
+#work {
+    background-image: url(assets/work.svg);
+}
+#idea {
+    background-image: url(assets/idea.svg);
+}
+#home {
+    background-image: url(assets/home.svg);
+}
+#study {
+    background-image: url(assets/study.svg);
+}
+#shopping {
+    background-image: url(assets/shopping.svg);
+}
+.dialog-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 300px;
+}
+
+.dialog-form h2, .task-form h2 {
+margin: 0 auto;
+color: salmon;
+font-weight: 600;
+}
+
+.task-form {
+display: flex;
+flex-direction: column;
+gap: 50px;
+}
+
+.input-name {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: salmon;
+}
+input, textarea, legend, label {
+    font-size: 1.2rem;
+    
+}
+fieldset {
+    border: none;
+}
+legend {
+    padding-bottom: 5px;
+     color: salmon;
+  
+}
+.context-menu {
+    width: 180px;
+    background-color: white;
+    position: absolute;
+    z-index: 100;
+    top: 100%;
+    right: 30px;
+    border: 1px solid rgba(0, 0, 0, 0.5);
+    border-radius: 5px;
+}
+.context-menu button, #delete-task-btn {
+    height: 50px;
+    width: 100%;
+    font-size: 1.2rem;
+    border: none;
+    background-color: transparent;
+    line-height: 50px;
+    display: flex;
+    gap: 10px;
+}
+#delete-task-btn {
+    border-radius: 10px;
+    justify-content: center;
+    cursor: pointer;
+    background-color: whitesmoke;
+}
+#delete-task-btn:hover {
+    background-color: rgb(260, 206, 206);
+}
+#delete-task-btn:hover svg {
+    fill: crimson;
+}
+.menu-remove-btn svg{
+fill: crimson;
+}
+.context-menu button:hover {
+    background-color: rgb(245, 245, 245);;
+}
+.context-menu button:first-of-type {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+}
+.add-task-btn, .dialog-btn, .update-task-btn {
+    color: white;
+    font-size: 1.5rem;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    font-weight: 600;
+    padding: 10px;
+}
+.dialog-btn, .update-task-btn {
+    background-color: salmon;
+    width: 200px;
+    margin: 0 auto;
+}
+.add-task-btn:hover, .dialog-btn:hover {
+    opacity: 0.8;
+}
+.app-title {
+    color: salmon;
+    font-size: 2.2rem;
+    font-style: italic;
+}
+.hero-container {
+    margin-left: 15px;
+    display: flex;
+    gap: 10px;
+}
+.hero-container svg {
+    fill: salmon;
+    height: 40px;
+    width: 40px;
+}

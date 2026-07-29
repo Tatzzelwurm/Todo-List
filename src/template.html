@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+    <style>body {
+        visibility: hidden;
+    }</style>
+</head>
+<body>
+    <header>
+        <div class="hero-container">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5,9.5L7.5,14H2.5L5,9.5M3,4H7V8H3V4M5,20A2,2 0 0,0 7,18A2,2 0 0,0 5,16A2,2 0 0,0 3,18A2,2 0 0,0 5,20M9,5V7H21V5H9M9,19H21V17H9V19M9,13H21V11H9V13Z" /></svg>
+            <h1 class="app-title">Todo App</h1>
+        </div>
+    </header>
+    <nav>
+        <ul class="tab-list">
+            <li class="tab" data-tab-index="0"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" style="fill: crimson;"><path d="M12,15.39L8.24,17.66L9.23,13.38L5.91,10.5L10.29,10.13L12,6.09L13.71,10.13L18.09,10.5L14.77,13.38L15.76,17.66M22,9.24L14.81,8.63L12,2L9.19,8.63L2,9.24L7.45,13.97L5.82,21L12,17.27L18.18,21L16.54,13.97L22,9.24Z" /></svg>Important</li>
+            <li class="tab" data-tab-index="1"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" style="fill: blue;"><path d="M21,19V17H8V19H21M21,13V11H8V13H21M8,7H21V5H8V7M4,5V7H6V5H4M3,5A1,1 0 0,1 4,4H6A1,1 0 0,1 7,5V7A1,1 0 0,1 6,8H4A1,1 0 0,1 3,7V5M4,11V13H6V11H4M3,11A1,1 0 0,1 4,10H6A1,1 0 0,1 7,11V13A1,1 0 0,1 6,14H4A1,1 0 0,1 3,13V11M4,17V19H6V17H4M3,17A1,1 0 0,1 4,16H6A1,1 0 0,1 7,17V19A1,1 0 0,1 6,20H4A1,1 0 0,1 3,19V17Z" /></svg>Inbox</li>
+            <li class="tab" data-tab-index="2"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" style="fill: green;"><path d="M20,18H4V8H20M20,6H12L10,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V8C22,6.89 21.1,6 20,6Z" /></svg>Projects <span class="colicon"></span></li>
+        </ul>
+        <section class="project-section">
+    
+        <ul class="projects-list">
+     
+        </ul>
+        </section>
+     
+        <button class="add-proj-btn"> <img src="./assets/add-project.svg">Create project</button>
+    </nav>
+    <main id="content">
+        <div class="header">
+            <div class="view-header">
+            </div>
+            <div class="tab-cont">
+                <button>Active</button>
+                <button>Completed</button>
+            </div>
+            <button class="add-task-btn">Add new task</button>
+        </div>
+        <ul class="task-container"></ul>
+        <div class="view-description"></div>
+    </main>
+
+
+     <dialog id="project-dialog" class="dialog">
+        <svg class="close-proj-dialog-btn" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M20 6.91L17.09 4L12 9.09L6.91 4L4 6.91L9.09 12L4 17.09L6.91 20L12 14.91L17.09 20L20 17.09L14.91 12L20 6.91Z" /></svg>
+        <form class="dialog-form">
+            <h2 class="proj-dialog-header"></h2>
+            <label class="input-name" for="projName">Project name<input type="text" id="projName" minlength="3" maxlength="13" placeholder="Home" required></label>
+            <fieldset class="icons">
+                <legend>Choose an icon:</legend>
+                <input type="radio" name="icon" id="home" value="home" checked>
+                <input type="radio" name="icon" id="work" value="work">
+                <input type="radio" name="icon" id="study" value="study">
+                <input type="radio" name="icon" id="idea" value="idea">
+                <input type="radio" name="icon" id="shopping" value="shopping">
+            </fieldset>
+            <fieldset class="colors">
+                <legend>Choose a color:</legend>
+                <input checked value="orange" type="radio" name="color" style="background-color: rgb(252, 164, 0);">
+                <input value="green" type="radio" name="color" style="background-color: rgb(9, 143, 98);">
+                <input value="purple" type="radio" name="color" style="background-color: rgb(128, 0, 128);">
+                <input value="deepskyblue" type="radio" name="color" style="background-color: rgb(0, 191, 255)">
+                <input value="hotpink" type="radio" name="color" style="background-color: rgb(255, 106, 180);">
+            </fieldset>
+            <button class="proj-action-btn dialog-btn"></button>
+        </form>
+    </dialog>
+    
+    <dialog id="task-dialog" class="dialog">
+         <svg class="close-task-dialog-btn" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M20 6.91L17.09 4L12 9.09L6.91 4L4 6.91L9.09 12L4 17.09L6.91 20L12 14.91L17.09 20L20 17.09L14.91 12L20 6.91Z" /></svg>
+            <form class="dialog-form">
+                <h2 class="task-dialog-header"></h2>
+                <label class="input-name" for="taskName">Task name<input type="text" id="taskName" placeholder="buy a cake" minlength="3" maxlength="13" required></label>
+                <label class="input-name" for="dueDate">Due date<input type="date" id="dueDate" required></label>
+                <label class="input-name" for="task-description">Description<textarea name="" id="task-description"></textarea></label>
+                <button class="task-action-btn dialog-btn"></button>
+            </form>
+    </dialog>
+</body>
+</html>
