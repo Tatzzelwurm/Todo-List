@@ -1,7 +1,7 @@
 import { tabs } from "./tab.js";
 import { icons, softColors } from "./assets.js";
 import { projects, removeProject, createProject, updateProject } from "./project.js";
-import { createTask, toggleIsImportant, toggleTaskCompletion, findTargetTask, removeTask, moveTask } from "./task.js";
+import { createTask, toggleIsImportant, toggleTaskCompletion, findTargetTask, removeTask, moveTask, updateTask } from "./task.js";
 
 let currentProjectId = null; 
 let currentProjectItem = null; 
@@ -342,11 +342,15 @@ export function toggleProjectsList() {
 
 
 export function renderTaskDetails(taskId) {
+  
   const targetTask = findTargetTask(currentTabIndex, currentProjIndex, taskId)
   const existingPanel = document.querySelector(".task-details");
-  if (existingPanel) existingPanel.remove();
+  if (existingPanel) closeTaskDetalis();
 
   const taskDetalis = document.createElement("aside")
+  taskDetalis.dataset.taskId = taskId
+  taskDetalis.dataset.tabIndex = currentTabIndex
+  taskDetalis.dataset.projIndex = currentProjIndex
   taskDetalis.classList.add("task-details")
   body.style.gridTemplateColumns = "250px 5fr 1.5fr"
   const closeTaskBtn = document.createElement("span")
@@ -430,9 +434,21 @@ body.append(taskDetalis)
 }
 
 function closeTaskDetalis() {
-const taskDetalis = document.querySelector("aside")
-taskDetalis.remove()
-body.style.gridTemplateColumns = ""
+  const taskDetalis = document.querySelector(".task-details")
+  if (!taskDetalis) return  
+  const taskId = taskDetalis.dataset.taskId
+  const tabIndex = taskDetalis.dataset.tabIndex
+  const projIndex = taskDetalis.dataset.projIndex === "none" ? "none" : Number(taskDetalis.dataset.projIndex)
+
+  const newTitle = taskDetalis.querySelector("#edit-title").value
+  const newDesc = taskDetalis.querySelector("#edit-description").value
+  const newDueDate = taskDetalis.querySelector("#edit-due-date").value
+
+  updateTask(tabIndex, projIndex, taskId, newTitle, newDesc, newDueDate)
+  renderTaskList()
+
+  taskDetalis.remove()
+  body.style.gridTemplateColumns = ""
 }
 
 document.addEventListener("click", (event) => {
