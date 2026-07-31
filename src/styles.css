@@ -55,9 +55,7 @@ header {
     align-items: center;
    
 }
-footer {
-    grid-column: 1 / 4;
-}
+
 nav {
 grid-row: 2 / 4;
 display: flex;
@@ -70,7 +68,7 @@ main {
     grid-column: 2 / 3;
     display: grid;
     grid-template-rows: 70px 4fr 70px;
-    min-width: 600px;
+    min-width: 800px;
     position: relative;
 }
 
@@ -426,4 +424,9 @@ fill: crimson;
     fill: salmon;
     height: 40px;
     width: 40px;
+}
+.collapse-icon {
+display: flex;
+flex-direction: column;
+justify-content: center;
 }

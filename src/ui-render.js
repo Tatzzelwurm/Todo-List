@@ -9,6 +9,10 @@ let currentProjectItem = null;
 let currentTabIndex = null;
 let currentProjIndex = null;
 
+let listCollapsed = false
+
+const body = document.querySelector("body")
+
 const mainContent = document.getElementById("content");
 const taskContainer = document.querySelector(".task-container");
 const viewHeader = document.querySelector(".view-header");
@@ -16,8 +20,8 @@ const viewDesc = document.querySelector(".view-description");
 const projectList = document.querySelector(".projects-list");
 const tabItems = document.querySelectorAll(".tab")
 
-const body = document.querySelector("body")
-
+const collapseIcon = document.querySelector(".collapse-icon")
+collapseIcon.innerHTML = icons.chevron_up
 
 const projDialogHeader = document.querySelector(".proj-dialog-header")
 const projActionBtn = document.querySelector(".proj-action-btn")
@@ -49,7 +53,6 @@ completedTabBtn.addEventListener("click", () => {
 
 const tabsBtns = document.querySelectorAll(".tab-btn")
 
-const colicon = document.querySelector(".colicon")
 
 closeProjDialogBtn.addEventListener("click", () => {
   resetProjectForm()
@@ -353,18 +356,18 @@ function makeInputsChecked(projectId) {
   targetIcon.checked = true
 }
 
-
-let listCollapsed = false
-
 export function toggleProjectsList() {
+  
     const projectsList = document.querySelector(".projects-list")
       if (listCollapsed == false) {
-        projectsList.style.visibility = "hidden"
+        projectsList.style.display = "none"
         listCollapsed = true
+        collapseIcon.innerHTML = icons.chevron_down
       }
       else {
-        projectsList.style.visibility = "visible"
+        projectsList.style.display = ""
         listCollapsed = false
+        collapseIcon.innerHTML = icons.chevron_up
       }
 }
 
@@ -501,7 +504,7 @@ document.addEventListener("click", (event) => {
 });
 
 function updateViewDescVisibility(tab) {
-  viewDesc.style.visibility = tab.items.length === 0 ? "visible" : "hidden"
+  viewDesc.style.display = tab.items.length === 0 ? "" : "none"
 }
 function setActiveFilterTab(btn, color) {
   const tabsBtns = document.querySelectorAll(".tab-btn")
