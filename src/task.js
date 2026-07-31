@@ -7,7 +7,7 @@ export default class Task {
         this.dueDate = dueDate
         this.description = description
         this.isImportant = false;
-        this.completed = false; 
+        this.isCompleted = false; 
     }
 }
 
@@ -99,7 +99,7 @@ export function moveTask(currentProjIndex, newProjIndex, taskId) {
 
 export function toggleTaskCompletion(tabIndex, projIndex, taskId) {
     const targetTask = findTargetTask(tabIndex, projIndex, taskId)
-    toggleBooleanProperty(targetTask, "completed")
+    toggleBooleanProperty(targetTask, "isCompleted")
 } 
 
 export function toggleIsImportant(tabIndex, projIndex, taskId) {
@@ -112,8 +112,6 @@ export function toggleIsImportant(tabIndex, projIndex, taskId) {
         if (impIndex !== -1) importantTab.items.splice(impIndex, 1)
     }
 }
-
-
 
 
 export function findTargetTask(tabIndex, projIndex, taskId) {
