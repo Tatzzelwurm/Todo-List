@@ -388,7 +388,7 @@ fill: crimson;
 .context-menu button:first-of-type {
     border-bottom: 1px solid rgba(0, 0, 0, 0.5);
 }
-.add-task-btn, .dialog-btn, .update-task-btn {
+.add-task-btn, .dialog-btn, .update-task-btn, .tab-btn {
     color: white;
     font-size: 1.5rem;
     border: none;
@@ -396,6 +396,13 @@ fill: crimson;
     cursor: pointer;
     font-weight: 600;
     padding: 10px;
+    background-color: transparent;
+}
+.tab-btn {
+    border: 3px solid transparent;
+}
+.tab-btn-active {
+    border-color: var(--border-color, black);
 }
 .dialog-btn, .update-task-btn {
     background-color: salmon;

@@ -30,6 +30,25 @@ const addTaskBtn = document.querySelector(".add-task-btn")
 const taskDialog = document.getElementById("task-dialog")
 const taskActionBtn = document.querySelector(".task-action-btn")
 
+const allTasksBtn = document.querySelector(".all-tasks-btn")
+const activeTabBtn = document.querySelector(".active-tasks-btn")
+const completedTabBtn = document.querySelector(".completed-tasks-btn")
+
+allTasksBtn.addEventListener("click", () => {
+  renderTaskList("all")
+  setActiveFilterTab(allTasksBtn)
+})
+activeTabBtn.addEventListener("click", () => {
+  renderTaskList("active")
+  setActiveFilterTab(activeTabBtn)
+})
+completedTabBtn.addEventListener("click", () => {
+  renderTaskList("completed")
+  setActiveFilterTab(completedTabBtn)
+})
+
+const tabsBtns = document.querySelectorAll(".tab-btn")
+
 const colicon = document.querySelector(".colicon")
 
 closeProjDialogBtn.addEventListener("click", () => {
@@ -52,8 +71,13 @@ export function renderTabView(tabIndex) {
   viewHeader.innerHTML = `${tab.icon.replace("<svg", `<svg style="fill: ${tab.color};"`)} <h1 style="color: ${tab.color};">${tab.title}</h1>`;
   mainContent.style.backgroundColor = softColors[tab.color]
   addTaskBtn.style.backgroundColor = tab.color
+  tabsBtns.forEach(btn => {
+    btn.style.color = tab.color
+  })
   viewDesc.className = `view-description desc-${tab.id}`;
+  setActiveFilterTab(tabsBtns[0], tab.color)
   updateViewDescVisibility(tab)
+  
 }
 
 export function renderProjectView(projIndex) {
@@ -63,6 +87,10 @@ export function renderProjectView(projIndex) {
   viewHeader.innerHTML = `${project.icon.replace("<svg", `<svg style="fill: ${project.color};"`)} <h1 style="color: ${project.color};">${project.title}</h1>`;
   mainContent.style.backgroundColor = softColors[project.color];
   addTaskBtn.style.backgroundColor = project.color
+    tabsBtns.forEach(btn => {
+    btn.style.color = project.color
+  })
+  setActiveFilterTab(tabsBtns[0], project.color)
   viewDesc.style.visibility = "hidden";
 }
 
@@ -182,7 +210,7 @@ document.activeElement?.blur();
 
 
 
-export function renderTaskList() {
+export function renderTaskList(filter = "all") {
 taskContainer.innerHTML = ""
 let tasks;
 let checkboxColor;
@@ -195,60 +223,61 @@ if (currentTabIndex == 2) {
   checkboxColor = projects[currentProjIndex].color
 }
 
+  const tasksToShow = tasks.filter(task => {
+    if (filter === "active") return !task.isCompleted
+    if (filter === "completed") return task.isCompleted
+    return true
+  })
 
-for (let i = 0; i < tasks.length; i++) {
-const targetTask = tasks[i]
-const taskContainer = document.querySelector(".task-container")
-const taskItem = document.createElement("div")
-taskItem.classList.add("task-item")
-taskItem.dataset.id = targetTask.id
-const taskId = taskItem.dataset.id
+  tasksToShow.forEach(targetTask => {
+  const taskItem = document.createElement("div")
+  taskItem.classList.add("task-item")
+  taskItem.dataset.id = targetTask.id
+  const taskId = taskItem.dataset.id
 
-const taskInfo = document.createElement("div")
-taskInfo.classList.add("task-info")
-const completedCheckbox = document.createElement(`input`)
-completedCheckbox.classList.add("completed-checkbox")
-completedCheckbox.type = "checkbox"
-completedCheckbox.title = "Mark as completed"
-completedCheckbox.style.setProperty('--checkbox-color', checkboxColor);
+  const taskInfo = document.createElement("div")
+  taskInfo.classList.add("task-info")
+  const completedCheckbox = document.createElement("input")
+  completedCheckbox.classList.add("completed-checkbox")
+  completedCheckbox.type = "checkbox"
+  completedCheckbox.title = "Mark as completed"
+  completedCheckbox.style.setProperty('--checkbox-color', checkboxColor)
 
+  const leftPanel = document.createElement("div")
+  leftPanel.classList.add("left-panel")
+  const taskTitle = document.createElement("span")
+  const taskDueDate = document.createElement("span")
+  const toggleImportantBtn = document.createElement("span")
+  toggleImportantBtn.innerHTML = icons.important
+  toggleImportantBtn.title = "Mark as important"
 
-const leftPanel = document.createElement("div")
-leftPanel.classList.add("left-panel")
-const taskTitle = document.createElement("span")
-const taskDueDate = document.createElement("span")
-const toggleImportantBtn = document.createElement("span");
-toggleImportantBtn.innerHTML = icons.important;
-toggleImportantBtn.title = "Mark as important"
+  if (targetTask.isCompleted) completedCheckbox.checked = true   
+  if (targetTask.isImportant) {
+    const svg = toggleImportantBtn.querySelector("svg")
+    if (svg) svg.style.fill = "crimson"
+  }
 
-if (targetTask.completed) completedCheckbox.checked = true
-if (targetTask.isImportant) {
-    const svg = toggleImportantBtn.querySelector("svg");
-    if (svg) svg.style.fill = "crimson";
-}
-completedCheckbox.addEventListener("click", () => toggleTaskCompletion(currentTabIndex, currentProjIndex, taskId))
-toggleImportantBtn.addEventListener("click", () => {
-toggleIsImportant(currentTabIndex, currentProjIndex, taskId)
-updateViewDescVisibility(tabs[currentTabIndex])
-renderTaskList()
-}
-)
+  completedCheckbox.addEventListener("click", () => toggleTaskCompletion(currentTabIndex, currentProjIndex, taskId))
+  toggleImportantBtn.addEventListener("click", () => {
+    toggleIsImportant(currentTabIndex, currentProjIndex, taskId)
+    updateViewDescVisibility(tabs[currentTabIndex])
+    renderTaskList()
+  })
 
-taskItem.addEventListener("click", (event) => {
+  taskItem.addEventListener("click", (event) => {
     if (event.target === taskItem) {
-      event.stopPropagation();
-      const taskId = taskItem.dataset.id
-       renderTaskDetails(taskId)
+      event.stopPropagation()
+      renderTaskDetails(taskId)
     }
-});
+  })
 
-taskInfo.append(taskTitle, taskDueDate)
-leftPanel.append(completedCheckbox, taskInfo)
-taskItem.append(leftPanel,toggleImportantBtn)
-taskContainer.append(taskItem)
-taskTitle.textContent = targetTask.title
-taskDueDate.textContent = targetTask.dueDate
-}
+  taskInfo.append(taskTitle, taskDueDate)
+  leftPanel.append(completedCheckbox, taskInfo)
+  taskItem.append(leftPanel, toggleImportantBtn)
+  taskContainer.append(taskItem)
+  taskTitle.textContent = targetTask.title
+  taskDueDate.textContent = targetTask.dueDate
+})
 }
 
 
@@ -384,12 +413,14 @@ const projectSelect = document.createElement("select")
 projectSelect.addEventListener("change", (event) => {
   if (event.target.value === "none") {
     moveTask(currentProjIndex, "none", taskId)
+    document.querySelector(".task-details").dataset.projIndex = event.target.value
     renderTabView(1)
     renderTaskList()
     setTabActive(tabItems[1])
   } else {
     const newProjIndex = Number(event.target.value)
     moveTask(currentProjIndex, newProjIndex, taskId)
+    document.querySelector(".task-details").dataset.projIndex = event.target.value
     renderProjectView(newProjIndex)
     renderTaskList()
     const projItems = document.querySelectorAll(".project-item")
@@ -417,9 +448,10 @@ deleteBtn.innerHTML = icons.remove
 
 deleteBtn.addEventListener("click", () => {
   if (confirm("Are you sure you want to delete this task?")) {
-  removeTask(currentTabIndex, currentProjIndex, taskId)
+   removeTask(currentTabIndex, currentProjIndex, taskId)
+  document.querySelector(".task-details").remove() 
+  body.style.gridTemplateColumns = ""
   renderTaskList()
-  closeTaskDetalis()
   updateViewDescVisibility(tabs[currentTabIndex])
   }
 
@@ -444,8 +476,13 @@ function closeTaskDetalis() {
   const newDesc = taskDetalis.querySelector("#edit-description").value
   const newDueDate = taskDetalis.querySelector("#edit-due-date").value
 
+  const targetTask = findTargetTask(tabIndex, projIndex, taskId)
+  if (targetTask) {
   updateTask(tabIndex, projIndex, taskId, newTitle, newDesc, newDueDate)
   renderTaskList()
+  setActiveFilterTab(tabsBtns[0])
+  }
+ 
 
   taskDetalis.remove()
   body.style.gridTemplateColumns = ""
@@ -465,4 +502,10 @@ document.addEventListener("click", (event) => {
 
 function updateViewDescVisibility(tab) {
   viewDesc.style.visibility = tab.items.length === 0 ? "visible" : "hidden"
+}
+function setActiveFilterTab(btn, color) {
+  const tabsBtns = document.querySelectorAll(".tab-btn")
+  tabsBtns.forEach(btn => btn.classList.remove("tab-btn-active"))
+  btn.classList.add("tab-btn-active")
+  btn.style.setProperty("--border-color", color)
 }
