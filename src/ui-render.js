@@ -1,5 +1,5 @@
 import { tabs } from "./tab.js";
-import { icons, softColors } from "./assets.js";
+import { icons, softColors, iconOptions } from "./assets.js";
 import { projects, removeProject, createProject, updateProject } from "./project.js";
 import { createTask, toggleIsImportant, toggleTaskCompletion, findTargetTask, removeTask, moveTask, updateTask } from "./task.js";
 
@@ -10,6 +10,7 @@ let currentTabIndex = null;
 let currentProjIndex = null;
 
 let listCollapsed = false
+let currentTheme = "light"
 
 const body = document.querySelector("body")
 
@@ -37,6 +38,24 @@ const taskActionBtn = document.querySelector(".task-action-btn")
 const allTasksBtn = document.querySelector(".all-tasks-btn")
 const activeTabBtn = document.querySelector(".active-tasks-btn")
 const completedTabBtn = document.querySelector(".completed-tasks-btn")
+
+const themeToggleBtn = document.querySelector(".theme-toggle-btn")
+themeToggleBtn.innerHTML = icons.moon
+
+themeToggleBtn.addEventListener("click", () => toggleTheme(currentTheme))
+
+function toggleTheme(currTheme) {
+  if (currTheme == "light") {
+    themeToggleBtn.innerHTML = icons.sun
+    currentTheme = "dark"
+    body.classList.add("dark-theme")
+  }
+  else {
+    themeToggleBtn.innerHTML = icons.moon
+    currentTheme = "light"
+    body.classList.remove("dark-theme")
+  }
+}
 
 allTasksBtn.addEventListener("click", () => {
   renderTaskList("all")
@@ -504,7 +523,7 @@ document.addEventListener("click", (event) => {
 });
 
 function updateViewDescVisibility(tab) {
-  viewDesc.style.display = tab.items.length === 0 ? "" : "none"
+  viewDesc.style.visibility = tab.items.length === 0 ? "visible" : "hidden"
 }
 function setActiveFilterTab(btn, color) {
   const tabsBtns = document.querySelectorAll(".tab-btn")
@@ -512,3 +531,23 @@ function setActiveFilterTab(btn, color) {
   btn.classList.add("tab-btn-active")
   btn.style.setProperty("--border-color", color)
 }
+
+
+const iconPickerContainer = document.querySelector(".icon-picker") 
+
+iconOptions.forEach(({ id, icon }) => {
+  const wrapper = document.createElement("div")
+  wrapper.classList.add("icon-option")
+
+  const radio = document.createElement("input")
+  radio.type = "radio"
+  radio.name = "icon"
+  radio.id = id
+  radio.value = id
+  if (id === "work") radio.checked = true 
+
+  wrapper.innerHTML = icon        
+  wrapper.prepend(radio)          
+
+  iconPickerContainer.append(wrapper)
+})

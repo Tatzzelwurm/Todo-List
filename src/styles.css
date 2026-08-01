@@ -2,6 +2,37 @@
     margin: 0;
     padding: 0;
 }
+
+:root {
+    --bg-color: white;
+    --text-color: black;
+    --border-color: rgba(0, 0, 0, 0.5);
+    --input-border: gainsboro;
+    --active-tab-color: whitesmoke;
+    --hover-color: whitesmoke;
+    --placeholder: gainsboro;
+    --icon-color: rgba(0, 0, 0, 0.7);
+    --font-weight: 400;
+    --dialog-border: gainsboro;
+    --input-radio: rgba(0, 0, 0, 0.7);
+
+}
+
+body.dark-theme {
+    --bg-color: rgb(24, 24, 53);
+    --text-color: white;
+    --border-color: salmon;
+    --input-border: rgba(49, 49, 107, 0.9);
+    --placeholder:  rgba(124, 124, 199, 0.9);
+    --active-tab-color: rgba(49, 49, 107, 0.5);
+    --hover-color: rgba(49, 49, 107, 0.5);
+    --icon-color: white;
+    --font-weight: 600;
+    --dialog-border: rgba(124, 124, 199, 0.9);
+    --input-radio: white;
+    
+}
+
 body {
     display: grid;
     grid-template-columns: 250px 5fr;
@@ -21,7 +52,7 @@ li {
     list-style-type: none;
 }
 svg {
-    fill: rgba(0, 0, 0, 0.4);
+    fill: var(--icon-color);
 }
 input[type="text"], input[type="date"], textarea, select {
     outline: none;
@@ -29,6 +60,7 @@ input[type="text"], input[type="date"], textarea, select {
     border-radius: 5px;
     padding-left: 5px;
     resize: none;
+    color: var(--text-color);
 }
 select {
     background-color: white;
@@ -37,9 +69,11 @@ select {
 
 input[type="text"], input[type="date"], select {
     height: 35px;
+    background-color: var(--bg-color);
+    border-color: var(--input-border);
 }
 input[type="text"]::placeholder {
-    color: gainsboro;
+    color: var(--placeholder);
 }
 input[type="text"]:focus::placeholder {
     opacity: 0;
@@ -48,12 +82,15 @@ input[type="text"]:focus::placeholder {
 
 textarea {
     height: 100px;
+    background-color: var(--bg-color);
+    border-color: var(--input-border);
 }
 header {
     grid-column: 1 / 4;
     display: flex;
     align-items: center;
-   
+    background-color: var(--bg-color);
+    justify-content: space-between;
 }
 
 nav {
@@ -63,6 +100,8 @@ flex-direction: column;
 gap: 10px;
 font-size: 1.3rem;
 position: relative;
+background-color: var(--bg-color);
+color: var(--text-color);
 }
 main {
     grid-column: 2 / 3;
@@ -80,6 +119,7 @@ padding: 30px;
    display: flex;
     flex-direction: column;
     justify-content: space-between;
+    background-color: var(--bg-color);
 
 }
 
@@ -90,6 +130,7 @@ padding: 30px;
     padding-left: 20px;
     padding-right: 20px;
     align-items: center;
+    
 }
 .view-header {
     display: flex;
@@ -121,6 +162,7 @@ padding: 30px;
     width: 30px;
     height: 30px;
     cursor: pointer;
+    fill: rgba(0, 0, 0, 0.7);
 }
 .task-item svg:hover {
     fill: crimson;
@@ -160,6 +202,9 @@ padding: 30px;
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="fill: white;"><path d="M9,20.42L2.79,14.21L5.62,11.38L9,14.77L18.88,4.88L21.71,7.71L9,20.42Z" /></svg>');
 }
 
+.add-proj-icon {
+    fill: var(--icon-color);
+}
 
 .view-description {
     align-self: center;
@@ -218,10 +263,10 @@ position: relative;
 }
 
 .tab:hover, .project-item:hover {
-    background-color: whitesmoke;
+    background-color: var(--hover-color);
 }
 .active-tab {
-    background-color: whitesmoke;
+    background-color: var(--active-tab-color);
     border-bottom: 2px solid salmon;
 }
 
@@ -243,9 +288,11 @@ main svg {
     position: absolute;
     bottom: 0;
     width: 100%;
+    color: var(--text-color);
+    font-weight: var(--font-weight);
 }
 .add-proj-btn:hover {
-    background-color: rgb(245, 245, 245);
+    background-color: var(--hover-color);
 }
 .dialog {
     padding: 30px;
@@ -253,11 +300,12 @@ main svg {
     top: 50%;
     left: 50%;
     border-radius: 15px;
-    border: 2px solid rgba(250, 128, 114, 0.5);
+    background-color: var(--bg-color);
+    border: 3px solid var(--dialog-border);
     transform: translate(-50%, -50%);
 }
 .dialog::backdrop {
-background-color: rgba(0, 0, 0, 0.3);
+background-color: rgba(0, 0, 0, 0.4);
 }
 .close-proj-dialog-btn, .close-task-dialog-btn {
 position: absolute;
@@ -282,32 +330,37 @@ input[type="radio"] {
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  border: 2px solid gainsboro;
+  border: 2px solid var(--input-border);
   cursor: pointer;
-  margin-right: 5px;
 }
-input[type="radio"]:checked {
-    border: 4px solid salmon;
+.icon-option {
+    width: 40px;
+    height: 40px;
+    position: relative;
 }
+.icon-option svg {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    width: 30px;
+    height: 30px;
+     pointer-events: none;
+}
+.icon-picker, .color-picker {
+    display: flex;
+    gap: 10px;
+}
+
+.icons input:checked, .colors input:checked {
+    border: 2px solid var(--input-radio);
+}
+
+
 input[type="text"]:focus, textarea:focus, input[type="date"]:focus, select:focus {
     border: 2px solid salmon;
 }
 
-#work {
-    background-image: url(assets/work.svg);
-}
-#idea {
-    background-image: url(assets/idea.svg);
-}
-#home {
-    background-image: url(assets/home.svg);
-}
-#study {
-    background-image: url(assets/study.svg);
-}
-#shopping {
-    background-image: url(assets/shopping.svg);
-}
+
 .dialog-form {
     display: flex;
     flex-direction: column;
@@ -347,12 +400,14 @@ legend {
 }
 .context-menu {
     width: 180px;
-    background-color: white;
+    background-color: var(--bg-color);
+    color: var(--text-color);
     position: absolute;
     z-index: 100;
     top: 100%;
     right: 30px;
-    border: 1px solid rgba(0, 0, 0, 0.5);
+   
+    border: 1px solid var(--border-color);
     border-radius: 5px;
 }
 .context-menu button, #delete-task-btn {
@@ -362,6 +417,7 @@ legend {
     border: none;
     background-color: transparent;
     line-height: 50px;
+    color: var(--text-color);
     display: flex;
     gap: 10px;
 }
@@ -369,7 +425,7 @@ legend {
     border-radius: 10px;
     justify-content: center;
     cursor: pointer;
-    background-color: whitesmoke;
+    background-color: var(--hover-color);
 }
 #delete-task-btn:hover {
     background-color: rgb(260, 206, 206);
@@ -381,10 +437,10 @@ legend {
 fill: crimson;
 }
 .context-menu button:hover {
-    background-color: rgb(245, 245, 245);;
+    background-color: var(--hover-color)
 }
 .context-menu button:first-of-type {
-    border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+    border-bottom: 1px solid var(--border-color);
 }
 .add-task-btn, .dialog-btn, .update-task-btn, .tab-btn {
     color: white;
@@ -398,6 +454,9 @@ fill: crimson;
 }
 .tab-btn {
     border: 3px solid transparent;
+    padding-bottom: 5px;
+    padding-top: 5px;
+ 
 }
 .tab-btn-active {
     border-color: var(--border-color, black);
@@ -407,9 +466,12 @@ fill: crimson;
     width: 200px;
     margin: 0 auto;
 }
-.add-task-btn:hover, .dialog-btn:hover {
+.add-task-btn:hover {
     opacity: 0.8;
 }
+ .dialog-btn:hover {
+    background-color: rgb(255, 148, 136);
+ }
 .app-title {
     color: salmon;
     font-size: 2.2rem;
@@ -419,6 +481,7 @@ fill: crimson;
     margin-left: 15px;
     display: flex;
     gap: 10px;
+   
 }
 .hero-container svg {
     fill: salmon;
@@ -429,4 +492,14 @@ fill: crimson;
 display: flex;
 flex-direction: column;
 justify-content: center;
+}
+.theme-toggle {
+    margin-right: 30px;
+}
+.theme-toggle-btn {
+    cursor: pointer;
+}
+.theme-toggle-btn svg {
+    width: 40px;
+    height: 40px;
 }
