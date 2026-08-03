@@ -433,16 +433,19 @@ dueDateInput.value = targetTask.dueDate
 
 const projectSelect = document.createElement("select")
 projectSelect.addEventListener("change", (event) => {
+   const panel = document.querySelector(".task-details")
   if (event.target.value === "none") {
     moveTask(currentProjIndex, "none", taskId)
-    document.querySelector(".task-details").dataset.projIndex = event.target.value
+    panel.dataset.projIndex = "none"
+    panel.dataset.tabIndex = 1
     renderTabView(1)
     renderTaskList()
     setTabActive(tabItems[1])
   } else {
     const newProjIndex = Number(event.target.value)
     moveTask(currentProjIndex, newProjIndex, taskId)
-    document.querySelector(".task-details").dataset.projIndex = event.target.value
+    panel.dataset.projIndex = newProjIndex
+    panel.dataset.tabIndex = 2 
     renderProjectView(newProjIndex)
     renderTaskList()
     const projItems = document.querySelectorAll(".project-item")
