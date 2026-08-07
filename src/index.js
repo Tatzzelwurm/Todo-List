@@ -3,11 +3,16 @@ import Task from "./task.js"
 import Project from "./project.js"
 import { projects } from './project.js';
 import { tabs } from './tab.js';
-import { renderTabView, renderProjectTab, renderProjectView, setTabActive, renderCreateProjDialog, renderCreateTaskDialog, renderTaskList, toggleProjectsList} from './ui-render.js';
+import { renderTabView, renderProjectTab, renderProjectView, setTabActive, renderCreateProjDialog, renderCreateTaskDialog, renderTaskList, toggleProjectsList, applyStoredSettings} from './ui-render.js';
 import { createProject } from "./project.js"
 import { createTask } from './task.js';
+import { populateStorage, getDataFromStorage } from './storage.js';
+if (localStorage.length == 0) createProject("Sample project", "home", "orange")
 
-
+getDataFromStorage()
+applyStoredSettings()
+window.tabs = tabs
+window.projects = projects
 
 const addProjBtn = document.querySelector(".add-proj-btn")
 const addTaskBtn = document.querySelector(".add-task-btn")
@@ -30,10 +35,10 @@ addProjBtn.addEventListener("click", () => renderCreateProjDialog())
 addTaskBtn.addEventListener("click", () => renderCreateTaskDialog())
 
 
-renderTabView(1)
-setTabActive(tabItems[1])
+
 projectsTab.addEventListener("click", () => toggleProjectsList())
+
+
 renderProjectTab(projects)
-
-
-
+renderTaskList()
+window.addEventListener("beforeunload", populateStorage)

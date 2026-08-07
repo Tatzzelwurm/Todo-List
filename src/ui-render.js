@@ -6,11 +6,14 @@ import { createTask, toggleIsImportant, toggleTaskCompletion, findTargetTask, re
 let currentProjectId = null; 
 let currentProjectItem = null; 
 
-let currentTabIndex = null;
-let currentProjIndex = null;
+export let currentTabIndex = null;
+export let currentProjIndex = null;
 
-let listCollapsed = false
-let currentTheme = "light"
+export let listCollapsed = false
+export let currentTheme = "light"
+
+
+window.currentTheme = currentTheme
 
 const body = document.querySelector("body")
 
@@ -82,7 +85,43 @@ closeTaskDialogBtn.addEventListener("click", () => {
   taskDialog.close()
 })
 
+export function applyStoredSettings() {
+  currentTheme = localStorage.getItem("theme") || "light"
+  if (currentTheme === "dark") {
+    body.classList.add("dark-theme")
+    themeToggleBtn.innerHTML = icons.sun
+  } else {
+    themeToggleBtn.innerHTML = icons.moon
+  }
 
+  listCollapsed = JSON.parse(localStorage.getItem("listCollapsed")) ?? false
+  if (listCollapsed) {
+    const projectsList = document.querySelector(".projects-list")
+    const collapseIcon = document.querySelector(".collapse-icon")
+    projectsList.style.display = "none"
+    collapseIcon.innerHTML = icons.chevron_down
+  }
+
+  currentProjIndex = JSON.parse(localStorage.getItem("currentProjIndex"))
+  currentTabIndex = JSON.parse(localStorage.getItem("currentTabIndex"))
+
+  if (currentTabIndex === null) currentTabIndex = 1  
+  tabs[0].items = [...tabs[1].items, ...projects.flatMap(p => p.tasks)].filter(task => task.isImportant)
+  if (currentTabIndex == 0) {
+    renderTabView(0) 
+    setTabActive(tabItems[0])
+  }
+  if (currentTabIndex == 1) {
+    renderTabView(1) 
+    setTabActive(tabItems[1])
+  }
+  if (currentTabIndex == 2) {
+    renderProjectView(currentProjIndex)
+  }
+    
+    
+
+}
 
 
 export function renderTabView(tabIndex) {
@@ -97,6 +136,7 @@ export function renderTabView(tabIndex) {
     btn.style.color = tab.color
   })
   viewDesc.className = `view-description desc-${tab.id}`;
+  renderTaskList()
   setActiveFilterTab(tabsBtns[0], tab.color)
   updateViewDescVisibility(tab)
   
@@ -112,6 +152,7 @@ export function renderProjectView(projIndex) {
     tabsBtns.forEach(btn => {
     btn.style.color = project.color
   })
+  renderTaskList()
   setActiveFilterTab(tabsBtns[0], project.color)
   viewDesc.style.visibility = "hidden";
 }
@@ -127,7 +168,7 @@ export function renderProjectTab(projects) {
     projectItem.innerHTML = `${projects[i].icon.replace("<svg", `<svg style="fill: ${projects[i].color};"`)} <span>${projects[i].title}</span>`;
     projectItem.addEventListener("click", () => {
       renderProjectView(i)
-      renderTaskList()
+  
       setTabActive(projectItem)
     });
 

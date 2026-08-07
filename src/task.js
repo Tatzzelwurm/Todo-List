@@ -1,5 +1,7 @@
 import { projects } from "./project.js";
 import { tabs } from "./tab.js";
+import { populateStorage } from "./storage.js";
+
 export default class Task {
     constructor(title, dueDate, description, isImportant) {
         this.id = crypto.randomUUID();
