@@ -459,17 +459,25 @@ const titleInput = document.createElement("input");
 titleInput.type = "text";
 titleInput.id = "edit-title";
 titleInput.value = targetTask.title;
-
+const titleLabel = document.createElement("label")
+titleLabel.textContent = "Task name"
+titleLabel.className = "input-name"
 
 const descriptionTextarea = document.createElement("textarea");
 descriptionTextarea.id = "edit-description";
 descriptionTextarea.value = targetTask.description
-
+const descLabel = document.createElement("label")
+descLabel.textContent = "Description"
+descLabel.className = "input-name"
 
 const dueDateInput = document.createElement("input");
 dueDateInput.type = "date";
 dueDateInput.id = "edit-due-date";
 dueDateInput.value = targetTask.dueDate
+const dueDateLabel = document.createElement("label")
+dueDateLabel.textContent = "Due date"
+dueDateLabel.className = "input-name"
+
 
 
 const projectSelect = document.createElement("select")
@@ -504,14 +512,14 @@ projectSelect.append(optionNoProject)
   projectSelect.append(option)
  }
  projectSelect.value = currentProjIndex
-
-
-
+const projectSelectLabel = document.createElement("label")
+projectSelectLabel.textContent = "Move task"
+projectSelectLabel.classList = "input-name"
+ 
 const deleteBtn = document.createElement("button");
 deleteBtn.id = "delete-task-btn";
 deleteBtn.title = "Delete task permanently"
 deleteBtn.innerHTML = icons.remove
-
 deleteBtn.addEventListener("click", () => {
   if (confirm("Are you sure you want to delete this task?")) {
    removeTask(currentTabIndex, currentProjIndex, taskId)
@@ -523,8 +531,11 @@ deleteBtn.addEventListener("click", () => {
 
 })
 
-
-form.append(formHeader, titleInput, dueDateInput, descriptionTextarea, projectSelect);
+titleLabel.append(titleInput)
+dueDateLabel.append(dueDateInput)
+descLabel.append(descriptionTextarea)
+projectSelectLabel.append(projectSelect)
+form.append(formHeader, titleLabel, dueDateLabel, descLabel, projectSelectLabel);
 if (currentTabIndex == 0) projectSelect.remove()
 taskDetalis.append(form, deleteBtn, closeTaskBtn)
 body.append(taskDetalis)
