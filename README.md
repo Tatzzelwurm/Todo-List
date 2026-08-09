@@ -1,6 +1,6 @@
 # Todo App
 
-A task manager built while working through [The Odin Project](https://www.theodinproject.com/) curriculum. Organize tasks into projects, mark what matters, and pick up right where you left off — everything is saved locally in the browser.
+A [task manager] (https://tatzzelwurm.github.io/Todo-App/) built while working through [The Odin Project](https://www.theodinproject.com/) curriculum. Organize tasks into projects, mark what matters, and pick up right where you left off — everything is saved locally in the browser.
 
 ## Features
 
