@@ -536,7 +536,7 @@ dueDateLabel.append(dueDateInput)
 descLabel.append(descriptionTextarea)
 projectSelectLabel.append(projectSelect)
 form.append(formHeader, titleLabel, dueDateLabel, descLabel, projectSelectLabel);
-if (currentTabIndex == 0) projectSelect.remove()
+if (currentTabIndex == 0) projectSelectLabel.remove()
 taskDetalis.append(form, deleteBtn, closeTaskBtn)
 body.append(taskDetalis)
 

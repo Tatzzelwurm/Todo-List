@@ -11,8 +11,6 @@ if (localStorage.length == 0) createProject("Sample project", "home", "orange")
 
 getDataFromStorage()
 applyStoredSettings()
-window.tabs = tabs
-window.projects = projects
 
 const addProjBtn = document.querySelector(".add-proj-btn")
 const addTaskBtn = document.querySelector(".add-task-btn")

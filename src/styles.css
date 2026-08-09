@@ -37,7 +37,8 @@ body {
     display: grid;
     grid-template-columns: 250px 5fr;
     grid-template-rows: 50px 1fr;
-    min-height: 100vh;
+    height: 100vh;
+    overflow: hidden;
     visibility: visible;
 }
 body.no-clicks * {
@@ -94,7 +95,7 @@ header {
 }
 
 nav {
-grid-row: 2 / 4;
+grid-row: 2;
 display: flex;
 flex-direction: column;
 gap: 10px;
@@ -109,8 +110,12 @@ main {
     grid-template-rows: 70px 4fr 70px;
     min-width: 800px;
     position: relative;
+    min-height: 0;
 }
-
+.task-container {
+    overflow-y: auto;
+    min-height: 0;
+}
 
 aside {
 grid-column: 3 / 4;
@@ -143,7 +148,7 @@ padding: 30px;
     align-items: center;
 }
 .task-item {
-    height: 50px;
+    min-height: 50px;
     background-color: rgba(255, 255, 255, 0.9);
     width: 90%;
     display: flex;
@@ -241,6 +246,8 @@ padding: 30px;
     display: flex;
     flex-direction: column;
     gap: 5px;
+    height: 450px;
+    overflow: auto;
 }
 
 
@@ -258,7 +265,7 @@ padding: 30px;
 display: flex;
 justify-content: space-between;
 padding-right: 30px;
-padding-left: 50px;
+padding-left: 30px;
 position: relative;
 }
 
@@ -283,10 +290,10 @@ main svg {
 
 .add-proj-btn {
     border: none;
-    background-color: transparent;
+    background-color: var(--bg-color);
     font-size: inherit;
     position: absolute;
-    bottom: 0;
+    bottom: 5px;
     width: 100%;
     color: var(--text-color);
     font-weight: var(--font-weight);
